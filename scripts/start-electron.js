@@ -2,8 +2,9 @@
 'use strict'
 
 // Electron has no official FreeBSD builds, so the `electron` npm package's
-// postinstall cannot download a binary there. It is declared as an optional
-// dependency, and this launcher falls back to a system-installed Electron.
+// postinstall cannot download a binary there. FreeBSD installs should set
+// ELECTRON_SKIP_BINARY_DOWNLOAD=1; this launcher then falls back to a
+// system-installed Electron.
 
 const { spawn } = require('child_process')
 const fs = require('fs')
@@ -54,7 +55,7 @@ function resolveElectron() {
       return local
     }
   } catch (err) {
-    // The optional electron package is absent (expected on FreeBSD).
+    // The electron package is present but its binary was skipped (FreeBSD).
   }
 
   const names = process.platform === 'freebsd'
