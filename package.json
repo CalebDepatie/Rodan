@@ -16,7 +16,7 @@
 		"build:prod:renderer": "webpack --config ./webpack.config.renderer.prod.js --mode=production",
 		"package": "yarn build:prod && electron-builder",
 		"start": "conc \"yarn start:main\" \"yarn start:renderer\"",
-		"start:main": "electron build/electron.js",
+		"start:main": "node scripts/wait-for-port.js 8182 && node scripts/start-electron.js build/electron.js",
 		"start:renderer": "webpack serve --config ./webpack.config.renderer.dev.js --mode=development"
 	},
 	"build": {
@@ -78,7 +78,6 @@
 		"concurrently": "^8.2.2",
 		"copy-webpack-plugin": "^12.0.2",
 		"css-loader": "^7.1.0",
-		"electron": "^29.2.0",
 		"electron-builder": "^24.13.3",
 		"electron-webpack": "^2.8.2",
 		"electron-webpack-ts": "^4.0.1",
@@ -99,5 +98,8 @@
 		"webpack-cli": "^4.10.0",
 		"webpack-dev-server": "^4.0.0",
 		"webpack-merge": "^5.10.0"
+	},
+	"optionalDependencies": {
+		"electron": "^29.2.0"
 	}
 }
